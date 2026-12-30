@@ -41,7 +41,7 @@
   async function navigate(view) {
     clearChart();
     navButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-    document.getElementById('ppSidebar').classList.remove('open');
+    PP.closeMobileSidebar();
 
     try {
       const ok = await ensureAdmin();
@@ -156,6 +156,7 @@
     });
 
     if (window.Chart && dist.length) {
+      const p = PP.chartPalette();
       const ctx = document.getElementById('adminCareerChart').getContext('2d');
       activeChart = new Chart(ctx, {
         type: 'bar',
@@ -164,7 +165,7 @@
           datasets: [{
             label: 'Students',
             data: dist.map((d) => d.count),
-            backgroundColor: '#1E40AF',
+            backgroundColor: p.accent,
             borderRadius: 4,
             maxBarThickness: 40,
           }],
@@ -172,12 +173,25 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: p.tick }, grid: { color: p.grid } },
+            x: { ticks: { color: p.tick }, grid: { display: false } },
+          },
           plugins: { legend: { display: false } },
         },
       });
     }
   }
+
+  document.addEventListener('pp-theme-change', () => {
+    if (!activeChart) return;
+    const p = PP.chartPalette();
+    activeChart.data.datasets[0].backgroundColor = p.accent;
+    activeChart.options.scales.y.ticks.color = p.tick;
+    activeChart.options.scales.y.grid.color = p.grid;
+    activeChart.options.scales.x.ticks.color = p.tick;
+    activeChart.update();
+  });
 
   // ---------- STUDENT MANAGEMENT ----------
   async function renderStudents() {
@@ -278,18 +292,20 @@
             </form>
           </div>
           <div class="pp-surface-flush">
-            <table class="table pp-table">
-              <thead><tr><th>Career</th><th class="text-end">Target</th><th class="text-end">Action</th></tr></thead>
-              <tbody>
-                ${allCareers.map((c) => `
-                  <tr>
-                    <td><div class="fw-medium">${PP.esc(c.name)}</div><div class="pp-meta">${PP.esc(c.code)} · ${PP.esc(c.description)}</div></td>
-                    <td class="text-end pp-mono">${c.target_readiness_score}%</td>
-                    <td class="text-end"><button class="btn btn-outline-secondary btn-sm del-career-btn" data-id="${c.id}">Remove</button></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table pp-table">
+                <thead><tr><th>Career</th><th class="text-end">Target</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                  ${allCareers.map((c) => `
+                    <tr>
+                      <td><div class="fw-medium">${PP.esc(c.name)}</div><div class="pp-meta">${PP.esc(c.code)} · ${PP.esc(c.description)}</div></td>
+                      <td class="text-end pp-mono">${c.target_readiness_score}%</td>
+                      <td class="text-end"><button class="btn btn-outline-secondary btn-sm del-career-btn" data-id="${c.id}">Remove</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -312,17 +328,19 @@
             </form>
           </div>
           <div class="pp-surface-flush">
-            <table class="table pp-table">
-              <thead><tr><th>Subject</th><th>Category</th></tr></thead>
-              <tbody>
-                ${allSubjects.map((s) => `
-                  <tr>
-                    <td><div class="fw-medium">${PP.esc(s.name)}</div><div class="pp-meta">${PP.esc(s.code)}</div></td>
-                    <td class="pp-meta text-capitalize">${PP.esc(s.category)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table pp-table">
+                <thead><tr><th>Subject</th><th>Category</th></tr></thead>
+                <tbody>
+                  ${allSubjects.map((s) => `
+                    <tr>
+                      <td><div class="fw-medium">${PP.esc(s.name)}</div><div class="pp-meta">${PP.esc(s.code)}</div></td>
+                      <td class="pp-meta text-capitalize">${PP.esc(s.category)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

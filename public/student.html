@@ -2,20 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Student Portal — PlacePrep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('pp-theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-bs-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-bs-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div class="pp-app">
       <!-- Sidebar Navigation -->
       <aside class="pp-sidebar" id="ppSidebar" aria-label="Student Navigation">
-        <a href="student.html" class="pp-sidebar-brand">PlacePrep</a>
+        <div class="pp-sidebar-brand">
+          <a href="student.html">PlacePrep</a>
+          <button type="button" class="pp-sidebar-close d-lg-none" id="ppSidebarClose" aria-label="Close navigation menu">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
 
         <div class="flex-grow-1 overflow-auto pb-3">
           <div class="pp-nav-group-label">Overview</div>
@@ -80,7 +95,14 @@
               <div class="pp-meta text-truncate" id="topbarBreadcrumb">Student Portal / Overview</div>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-2 shrink-0" id="topbarActions"></div>
+          <div class="d-flex align-items-center gap-3 shrink-0">
+            <div class="d-flex align-items-center gap-2" id="topbarActions"></div>
+            <button type="button" class="pp-theme-toggle" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <span class="pp-theme-thumb" aria-hidden="true"></span>
+              <span class="pp-theme-icon pp-theme-sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
+              <span class="pp-theme-icon pp-theme-moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
+            </button>
+          </div>
         </header>
 
         <main class="pp-content" id="studentViewport">
@@ -91,7 +113,7 @@
 
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/chart.js/chart.umd.min.js"></script>
-    <script src="assets/js/api.js"></script>
-    <script src="assets/js/student.js"></script>
+    <script src="assets/js/api.js?v=3"></script>
+    <script src="assets/js/student.js?v=3"></script>
   </body>
 </html>

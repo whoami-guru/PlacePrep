@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Sign In — PlacePrep Placement Learning System</title>
     <meta name="description" content="Placement Learning and Career Preparation System for college students and administrators." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,7 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('pp-theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-bs-theme', t);
+        } catch (e) {
+          document.documentElement.setAttribute('data-bs-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <main class="pp-auth-shell">
@@ -38,7 +48,15 @@
 
       <!-- Right Authentication Panel -->
       <section class="pp-auth-panel">
-        <div class="pp-auth-box">
+        <div class="pp-auth-topbar">
+          <button type="button" class="pp-theme-toggle" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <span class="pp-theme-thumb" aria-hidden="true"></span>
+            <span class="pp-theme-icon pp-theme-sun" aria-hidden="true"><i class="bi bi-sun-fill"></i></span>
+            <span class="pp-theme-icon pp-theme-moon" aria-hidden="true"><i class="bi bi-moon-stars-fill"></i></span>
+          </button>
+        </div>
+        <div class="pp-auth-body">
+          <div class="pp-auth-box">
           <div class="mb-4">
             <h2 class="h4 fw-bold mb-1" id="authHeading">Welcome back</h2>
             <p class="pp-meta mb-0" id="authSubheading">Sign in to continue to your placement dashboard.</p>
@@ -106,7 +124,7 @@
 
           <!-- Admin Login Form (switches to first-run setup if no admin exists yet) -->
           <form id="adminLoginForm" class="d-none" novalidate>
-            <div id="adminFirstRunBox" class="d-none mb-3 p-3 rounded" style="background: var(--pp-accent-soft); border: 1px solid #BFDBFE;">
+            <div id="adminFirstRunBox" class="d-none mb-3 p-3 rounded pp-info-box">
               <div class="fw-semibold small mb-1" style="color: var(--pp-accent);">First-run administrator setup</div>
               <p class="small mb-0 text-secondary">
                 No administrator password has been configured yet. Create the admin account below to lock setup permanently.
@@ -126,12 +144,13 @@
             </div>
             <button type="submit" class="btn btn-primary w-100 mt-1" id="adminSubmitBtn">Sign in to Admin Console</button>
           </form>
+          </div>
         </div>
       </section>
     </main>
 
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/api.js"></script>
-    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/api.js?v=3"></script>
+    <script src="assets/js/auth.js?v=3"></script>
   </body>
 </html>

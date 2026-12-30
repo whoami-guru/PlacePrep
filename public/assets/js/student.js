@@ -65,7 +65,7 @@
     clearTimer();
     state.activeView = view;
     navButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-    document.getElementById('ppSidebar').classList.remove('open');
+    PP.closeMobileSidebar();
 
     try {
       await refreshMe();
@@ -203,6 +203,7 @@
     });
 
     if (analytics.subject_breakdown.length && window.Chart) {
+      const p = PP.chartPalette();
       const ctx = document.getElementById('dashChart').getContext('2d');
       state.chart = new Chart(ctx, {
         type: 'bar',
@@ -212,14 +213,14 @@
             {
               label: 'Assessment %',
               data: analytics.subject_breakdown.map((s) => s.assessment_score),
-              backgroundColor: '#1E40AF',
+              backgroundColor: p.accent,
               borderRadius: 4,
               maxBarThickness: 32,
             },
             {
               label: 'Gap to Target %',
               data: analytics.subject_breakdown.map((s) => s.gap_percent),
-              backgroundColor: '#E2E6EC',
+              backgroundColor: p.muted,
               borderRadius: 4,
               maxBarThickness: 32,
             },
@@ -229,10 +230,10 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            y: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%` }, grid: { color: '#EEF1F5' } },
-            x: { grid: { display: false } },
+            y: { beginAtZero: true, max: 100, ticks: { color: p.tick, callback: (v) => `${v}%` }, grid: { color: p.grid } },
+            x: { ticks: { color: p.tick }, grid: { display: false } },
           },
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 12 } } } },
+          plugins: { legend: { position: 'bottom', labels: { color: p.legend, boxWidth: 10, font: { size: 12 } } } },
         },
       });
     }
@@ -585,22 +586,26 @@
     document.getElementById('openPlanBtn').onclick = () => navigate('plan');
 
     if (window.Chart) {
+      const p = PP.chartPalette();
       const ctx = document.getElementById('gapChart').getContext('2d');
       state.chart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: breakdown.map((b) => b.subject_code || b.subject_name),
           datasets: [
-            { label: 'Your Score %', data: breakdown.map((b) => b.score_percent), backgroundColor: '#1E40AF', borderRadius: 4 },
-            { label: 'Target %', data: breakdown.map((b) => b.benchmark_percent), backgroundColor: '#CBD3DF', borderRadius: 4 },
+            { label: 'Your Score %', data: breakdown.map((b) => b.score_percent), backgroundColor: p.accent, borderRadius: 4 },
+            { label: 'Target %', data: breakdown.map((b) => b.benchmark_percent), backgroundColor: p.mutedStrong, borderRadius: 4 },
           ],
         },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          scales: { x: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%` } } },
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } },
+          scales: {
+            x: { beginAtZero: true, max: 100, ticks: { color: p.tick, callback: (v) => `${v}%` }, grid: { color: p.grid } },
+            y: { ticks: { color: p.tick }, grid: { display: false } },
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: p.legend, boxWidth: 10 } } },
         },
       });
     }
@@ -1239,23 +1244,26 @@
         <div class="col-lg-6">
           <div class="pp-surface h-100">
             <h2 class="h6 fw-bold mb-3">Weighting Formula</h2>
-            <table class="table pp-table">
-              <thead><tr><th>Component</th><th class="text-end">Weight</th><th class="text-end">Your Score</th></tr></thead>
-              <tbody>
-                <tr><td>Skill Assessment Peak</td><td class="text-end pp-mono">25%</td><td class="text-end pp-mono">${a.assessment_score}%</td></tr>
-                <tr><td>Learning Plan Completion</td><td class="text-end pp-mono">20%</td><td class="text-end pp-mono">${a.learning_progress}%</td></tr>
-                <tr><td>Practice Quiz Average</td><td class="text-end pp-mono">15%</td><td class="text-end pp-mono">${a.quiz_average}%</td></tr>
-                <tr><td>Placement Mock Tests</td><td class="text-end pp-mono">25%</td><td class="text-end pp-mono">${a.test_average}%</td></tr>
-                <tr><td>Mock Interview Feedback</td><td class="text-end pp-mono">15%</td><td class="text-end pp-mono">${a.interview_average}%</td></tr>
-                <tr class="fw-bold"><td>Composite Readiness</td><td class="text-end pp-mono">100%</td><td class="text-end pp-mono">${a.readiness_score}%</td></tr>
-              </tbody>
-            </table>
+            <div class="table-responsive">
+              <table class="table pp-table">
+                <thead><tr><th>Component</th><th class="text-end">Weight</th><th class="text-end">Your Score</th></tr></thead>
+                <tbody>
+                  <tr><td>Skill Assessment Peak</td><td class="text-end pp-mono">25%</td><td class="text-end pp-mono">${a.assessment_score}%</td></tr>
+                  <tr><td>Learning Plan Completion</td><td class="text-end pp-mono">20%</td><td class="text-end pp-mono">${a.learning_progress}%</td></tr>
+                  <tr><td>Practice Quiz Average</td><td class="text-end pp-mono">15%</td><td class="text-end pp-mono">${a.quiz_average}%</td></tr>
+                  <tr><td>Placement Mock Tests</td><td class="text-end pp-mono">25%</td><td class="text-end pp-mono">${a.test_average}%</td></tr>
+                  <tr><td>Mock Interview Feedback</td><td class="text-end pp-mono">15%</td><td class="text-end pp-mono">${a.interview_average}%</td></tr>
+                  <tr class="fw-bold"><td>Composite Readiness</td><td class="text-end pp-mono">100%</td><td class="text-end pp-mono">${a.readiness_score}%</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
     `;
 
     if (window.Chart) {
+      const p = PP.chartPalette();
       const ctx = document.getElementById('readinessChart').getContext('2d');
       state.chart = new Chart(ctx, {
         type: 'radar',
@@ -1264,20 +1272,60 @@
           datasets: [{
             label: 'Your Readiness %',
             data: [a.assessment_score, a.learning_progress, a.quiz_average, a.test_average, a.interview_average],
-            backgroundColor: 'rgba(30, 64, 175, 0.14)',
-            borderColor: '#1E40AF',
+            backgroundColor: p.accentFill,
+            borderColor: p.accent,
             borderWidth: 2,
-            pointBackgroundColor: '#1E40AF',
+            pointBackgroundColor: p.accent,
           }],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25 } } },
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { stepSize: 25, color: p.tick, backdropColor: 'transparent' },
+              grid: { color: p.angleLine },
+              angleLines: { color: p.angleLine },
+              pointLabels: { color: p.legend },
+            },
+          },
           plugins: { legend: { display: false } },
         },
       });
     }
+  }
+
+  function applyChartTheme() {
+    if (!state.chart) return;
+    const p = PP.chartPalette();
+    const chart = state.chart;
+    if (chart.config.type === 'radar') {
+      chart.data.datasets[0].backgroundColor = p.accentFill;
+      chart.data.datasets[0].borderColor = p.accent;
+      chart.data.datasets[0].pointBackgroundColor = p.accent;
+      const r = chart.options.scales.r;
+      r.ticks.color = p.tick;
+      r.grid.color = p.angleLine;
+      r.angleLines.color = p.angleLine;
+      r.pointLabels.color = p.legend;
+    } else if (chart.options.indexAxis === 'y') {
+      chart.data.datasets[0].backgroundColor = p.accent;
+      if (chart.data.datasets[1]) chart.data.datasets[1].backgroundColor = p.mutedStrong;
+      chart.options.scales.x.ticks.color = p.tick;
+      chart.options.scales.x.grid.color = p.grid;
+      chart.options.scales.y.ticks.color = p.tick;
+      chart.options.plugins.legend.labels.color = p.legend;
+    } else {
+      chart.data.datasets[0].backgroundColor = p.accent;
+      if (chart.data.datasets[1]) chart.data.datasets[1].backgroundColor = p.muted;
+      chart.options.scales.y.ticks.color = p.tick;
+      chart.options.scales.y.grid.color = p.grid;
+      chart.options.scales.x.ticks.color = p.tick;
+      chart.options.plugins.legend.labels.color = p.legend;
+    }
+    chart.update();
   }
 
   // ---------- Wire Navigation ----------
@@ -1285,6 +1333,7 @@
     btn.addEventListener('click', () => navigate(btn.dataset.view));
   });
   document.getElementById('logoutBtn').addEventListener('click', () => PP.logout());
+  document.addEventListener('pp-theme-change', applyChartTheme);
   PP.wireMobileSidebar();
 
   navigate('dashboard');
