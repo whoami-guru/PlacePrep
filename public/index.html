@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — PlacePrep Placement Learning System</title>
+    <meta name="description" content="Placement Learning and Career Preparation System for college students and administrators." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <main class="pp-auth-shell">
+      <!-- Left Editorial Media Panel -->
+      <section class="pp-auth-media" aria-label="Platform Overview">
+        <img src="assets/img/login_campus.jpg" alt="University library atrium where students prepare for placements" referrerpolicy="no-referrer" />
+        <div class="pp-auth-scrim">
+          <a href="index.html" class="pp-auth-brand">PlacePrep</a>
+          <div>
+            <h1>Prepare with clarity for campus placements.</h1>
+            <p>
+              Assess your current skills, close subject gaps with a structured study plan,
+              practice timed technical and aptitude tests, and track placement readiness in one workspace.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4 small" style="color: rgba(255,255,255,0.78);">
+              <span>Skill Gap Analysis</span>
+              <span aria-hidden="true">·</span>
+              <span>Personalized Learning</span>
+              <span aria-hidden="true">·</span>
+              <span>Mock Tests & Interviews</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Authentication Panel -->
+      <section class="pp-auth-panel">
+        <div class="pp-auth-box">
+          <div class="mb-4">
+            <h2 class="h4 fw-bold mb-1" id="authHeading">Welcome back</h2>
+            <p class="pp-meta mb-0" id="authSubheading">Sign in to continue to your placement dashboard.</p>
+          </div>
+
+          <div class="pp-segmented" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="active" data-mode="student-login" role="tab">Student Sign In</button>
+            <button type="button" data-mode="student-register" role="tab">Register</button>
+            <button type="button" data-mode="admin-login" role="tab">Admin</button>
+          </div>
+
+          <div id="authAlert" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+          <!-- Student Login Form -->
+          <form id="studentLoginForm" novalidate>
+            <div class="mb-3">
+              <label for="sLoginEmail" class="form-label">College email</label>
+              <input type="email" id="sLoginEmail" class="form-control" placeholder="name@college.edu" required autocomplete="email" />
+            </div>
+            <div class="mb-3">
+              <label for="sLoginPassword" class="form-label">Password</label>
+              <input type="password" id="sLoginPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-1">Sign in to Student Portal</button>
+            <p class="pp-meta text-center mt-3 mb-0">
+              Sample student account: <span class="pp-mono">ananya.sharma@college.edu</span> / <span class="pp-mono">Student@2026</span>
+            </p>
+          </form>
+
+          <!-- Student Registration Form -->
+          <form id="studentRegisterForm" class="d-none" novalidate>
+            <div class="mb-3">
+              <label for="regName" class="form-label">Full name</label>
+              <input type="text" id="regName" class="form-control" placeholder="e.g., Karthik Sundaram" required />
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label">College email</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="karthik@college.edu" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="regRoll" class="form-label">Roll number</label>
+                <input type="text" id="regRoll" class="form-control" placeholder="CS23B055" />
+              </div>
+              <div class="col-6">
+                <label for="regSemester" class="form-label">Semester</label>
+                <select id="regSemester" class="form-select">
+                  <option>Semester 5</option>
+                  <option selected>Semester 6</option>
+                  <option>Semester 7</option>
+                  <option>Semester 8</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="regDept" class="form-label">Department</label>
+              <input type="text" id="regDept" class="form-control" value="Computer Science" />
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label">Create password</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" required minlength="6" />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-1">Create Student Account</button>
+          </form>
+
+          <!-- Admin Login Form (switches to first-run setup if no admin exists yet) -->
+          <form id="adminLoginForm" class="d-none" novalidate>
+            <div id="adminFirstRunBox" class="d-none mb-3 p-3 rounded" style="background: var(--pp-accent-soft); border: 1px solid #BFDBFE;">
+              <div class="fw-semibold small mb-1" style="color: var(--pp-accent);">First-run administrator setup</div>
+              <p class="small mb-0 text-secondary">
+                No administrator password has been configured yet. Create the admin account below to lock setup permanently.
+              </p>
+            </div>
+            <div class="mb-3 d-none" id="adminNameWrap">
+              <label for="aFullName" class="form-label">Administrator name</label>
+              <input type="text" id="aFullName" class="form-control" value="Placement Administrator" />
+            </div>
+            <div class="mb-3">
+              <label for="aEmail" class="form-label">Admin email</label>
+              <input type="email" id="aEmail" class="form-control" placeholder="admin@placeprep.edu" required />
+            </div>
+            <div class="mb-3">
+              <label for="aPassword" class="form-label" id="aPasswordLabel">Password</label>
+              <input type="password" id="aPassword" class="form-control" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-1" id="adminSubmitBtn">Sign in to Admin Console</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>
