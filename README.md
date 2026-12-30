@@ -173,11 +173,20 @@ DB_PASS=
 
 ADMIN_EMAIL=admin@placeprep.edu
 ADMIN_INITIAL_PASSWORD=
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your.gmail@gmail.com
+SMTP_PASS=your_16_char_app_password
+SMTP_FROM_EMAIL=your.gmail@gmail.com
+SMTP_FROM_NAME=PlacePrep
+OTP_EXPIRY_MINUTES=10
 ```
 
 - `DB_PASS` is blank only when your local MySQL root account has no password. Set your actual password otherwise.
 - Keep `.env` private. Do not commit it or publish it.
 - `ADMIN_INITIAL_PASSWORD` may be left empty if the application is to use its first-run administrator setup flow. If you configure it, use a strong password and follow the application's admin setup/login behavior.
+- For **Gmail OTP email verification** during student registration: enable 2-Step Verification on your Gmail account, create a **Google App Password** (Google Account → Security → App passwords), and paste the 16-character password into `SMTP_PASS`. Ensure `extension=openssl` is enabled in `php.ini`.
 
 ### Step 5 – Open PlacePrep
 

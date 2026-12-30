@@ -203,6 +203,12 @@ h1, h2, h3, h4, h5, h6, .pp-display {
   color: #FCA5A5;
 }
 
+[data-bs-theme="dark"] .alert-success {
+  background-color: rgba(74, 222, 128, 0.12);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #86EFAC;
+}
+
 .pp-info-box {
   background: var(--pp-accent-soft);
   border: 1px solid var(--pp-accent-border);
@@ -430,6 +436,137 @@ h1, h2, h3, h4, h5, h6, .pp-display {
   background: var(--pp-surface);
   color: var(--pp-ink);
   box-shadow: var(--pp-shadow-sm);
+}
+
+/* Password visibility toggle */
+.pp-password-wrap {
+  position: relative;
+}
+
+.pp-password-wrap .form-control {
+  padding-right: 2.65rem;
+}
+
+.pp-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--pp-ink-muted);
+  border-radius: var(--pp-radius-sm);
+  cursor: pointer;
+  padding: 0;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.pp-password-toggle:hover,
+.pp-password-toggle:focus-visible {
+  color: var(--pp-ink);
+  background: var(--pp-surface-subtle);
+  outline: none;
+}
+
+/* Email OTP verification row & inline box */
+.pp-email-otp-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.pp-email-otp-row .form-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-otp-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-left: 0.85rem;
+  padding-right: 0.85rem;
+  font-size: 0.8125rem;
+}
+
+.pp-otp-box {
+  background: var(--pp-surface-subtle);
+  border: 1px solid var(--pp-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.75rem;
+}
+
+.pp-otp-input {
+  letter-spacing: 0.25em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.pp-verified-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--pp-radius-sm);
+  background: rgba(21, 128, 61, 0.08);
+  border: 1px solid rgba(21, 128, 61, 0.25);
+  font-size: 0.8125rem;
+}
+
+[data-bs-theme="dark"] .pp-verified-row {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+/* Password rules live checklist */
+.pp-pw-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem 0.75rem;
+  font-size: 0.76rem;
+  color: var(--pp-ink-muted);
+}
+
+.pp-pw-rules li {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  transition: color 140ms ease;
+}
+
+.pp-pw-rules li i {
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.pp-pw-rules li.is-valid {
+  color: var(--pp-success);
+  font-weight: 500;
+}
+
+.pp-pw-rules li.is-invalid {
+  color: var(--pp-danger);
+}
+
+.pp-pw-match {
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pp-pw-match.is-match {
+  color: var(--pp-success);
+}
+
+.pp-pw-match.is-mismatch {
+  color: var(--pp-danger);
 }
 
 /* ---------- App Workspace Shell ---------- */

@@ -29,6 +29,7 @@ DROP TABLE IF EXISTS student_profiles;
 DROP TABLE IF EXISTS career_subjects;
 DROP TABLE IF EXISTS subjects;
 DROP TABLE IF EXISTS careers;
+DROP TABLE IF EXISTS email_otps;
 DROP TABLE IF EXISTS users;
 
 SET FOREIGN_KEY_CHECKS = 1;
@@ -41,10 +42,28 @@ CREATE TABLE users (
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('student', 'admin') NOT NULL DEFAULT 'student',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  email_verified TINYINT(1) NOT NULL DEFAULT 0,
+  email_verified_at TIMESTAMP NULL DEFAULT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_users_role (role),
   INDEX idx_users_status (status)
+) ENGINE=InnoDB;
+
+-- 1b. Email Verification OTPs (hashed codes & single-use verification tokens)
+CREATE TABLE email_otps (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(160) NOT NULL,
+  otp_hash VARCHAR(255) NOT NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  max_attempts TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  expires_at DATETIME NOT NULL,
+  verified_at DATETIME NULL DEFAULT NULL,
+  verification_token_hash VARCHAR(255) NULL DEFAULT NULL,
+  consumed_at DATETIME NULL DEFAULT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_email_otps_email_created (email, created_at),
+  INDEX idx_email_otps_email_expires (email, expires_at)
 ) ENGINE=InnoDB;
 
 -- 2. Careers (One career per student)
